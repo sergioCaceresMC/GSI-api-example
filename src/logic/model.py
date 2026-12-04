@@ -13,13 +13,13 @@ class LlmModel():
     _url: str = os.getenv("API_URL", "http://127.0.0.1:8000/v1")
 
     # Creación del modelo si estás usando langchain
-    _client: OpenAI = OpenAI(
+    _client: ChatOpenAI = ChatOpenAI(
         model=_model,
         base_url=_url,
         api_key=_key, # type: ignore
     )
     
-    def get_model(self) -> OpenAI:
+    def get_model(self) -> ChatOpenAI:
         return self._client
     
     '''
