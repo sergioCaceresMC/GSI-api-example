@@ -10,7 +10,12 @@ class LlmModel():
     # NO COMPARTAS EL .ENV
     _model: str = os.getenv("API_MODEL", "")
     _key: str = os.getenv("API_KEY", "local")
-    _url: str = os.getenv("API_URL", "http://127.0.0.1:8000/v1")
+    # ChatOpenAI añade /chat/completions a la URL base.
+    _url: str = (
+        os.getenv("API_URL", "http://127.0.0.1:8000/v1")
+        .rstrip("/")
+        .removesuffix("/chat/completions")
+    )
 
     # Creación del modelo si estás usando langchain
     _client: ChatOpenAI = ChatOpenAI(
