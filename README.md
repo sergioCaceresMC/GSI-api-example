@@ -66,6 +66,74 @@ Usa la misma autorización Bearer. Las rutas de esta tabla van después de `{{ba
 Si recibes `401`, revisa la clave Bearer. Si recibes `404`, comprueba el método, el alias de instancia y la ruta.
 
 <details>
+<summary>Ejemplos de curl para gestionar modelos</summary>
+
+Sustituye `clave1234` por tu clave de GSI y `ollama1` por el alias de la instancia que quieras gestionar. Ejecuta las operaciones que necesites. Si vas a probar el borrado, crea primero la copia de prueba con un nombre que esté libre en esa instancia.
+
+```bash
+# Listar modelos instalados.
+curl -fsS \
+  -H 'Authorization: Bearer clave1234' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/tags
+
+# Listar modelos cargados en memoria.
+curl -fsS \
+  -H 'Authorization: Bearer clave1234' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/ps
+
+# Ver los detalles de un modelo instalado.
+curl -fsS \
+  -H 'Authorization: Bearer clave1234' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen2.5:0.5b"}' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/show
+
+# Descargar un modelo y mostrar el progreso en NDJSON hasta status: success.
+curl -fsSN \
+  -H 'Authorization: Bearer clave1234' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen2.5:0.5b","stream":true}' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/pull
+
+# Precargar el modelo durante diez minutos.
+curl -fsS \
+  -H 'Authorization: Bearer clave1234' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen2.5:0.5b","keep_alive":"10m","stream":false}' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/generate
+
+# Generar texto.
+curl -fsS \
+  -H 'Authorization: Bearer clave1234' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen2.5:0.5b","prompt":"Escribe un saludo breve.","stream":false}' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/generate
+
+# Liberar memoria manteniendo el modelo instalado.
+curl -fsS \
+  -H 'Authorization: Bearer clave1234' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen2.5:0.5b","keep_alive":0,"stream":false}' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/generate
+
+# Crear una copia de prueba con un nombre libre.
+curl -fsS \
+  -H 'Authorization: Bearer clave1234' \
+  -H 'Content-Type: application/json' \
+  -d '{"source":"qwen2.5:0.5b","destination":"copia-prueba"}' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/copy
+
+# Eliminar la copia de prueba que acabas de crear.
+curl -fsS -X DELETE \
+  -H 'Authorization: Bearer clave1234' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"copia-prueba"}' \
+  https://vllm-aire.gsi.upm.es/ollama/ollama1/api/delete
+```
+
+</details>
+
+<details>
 <summary>Ejemplos desde la terminal con PowerShell o Linux</summary>
 
 Los dos ejemplos consultan el catálogo general y envían un chat a `ollama1`. Para probar otra operación, usa el método, la ruta y el JSON de la tabla.
